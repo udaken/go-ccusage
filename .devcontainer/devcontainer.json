@@ -1,0 +1,35 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/go .
+{
+	"name": "Go + Claude Code",
+	"image": "mcr.microsoft.com/devcontainers/go:2-1.26-trixie",
+
+	"features": {
+		"ghcr.io/devcontainers/features/node:1": {
+			"version": "lts"
+		},
+		"ghcr.io/devcontainers/features/git:1": {}
+	},
+
+	"postCreateCommand": "npm install -g @anthropic-ai/claude-code && go version && claude --version",
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"golang.go",
+				"anthropic.claude-code"
+			],
+			"settings": {
+				"go.toolsManagement.autoUpdate": true,
+				"terminal.integrated.defaultProfile.linux": "bash"
+			}
+		}
+	},
+
+	"mounts": [
+		"source=${localWorkspaceFolder}/.home,target=/home/vscode,type=bind,consistency=cached",
+		"target=/home/vscode/.claude/session-env,type=tmpfs,tmpfs-mode=1777"
+	],
+
+	"remoteUser": "vscode"
+}
